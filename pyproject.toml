@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-switch"
+dynamic = ["version"]
+description = "Pick the Claude Code account/config by working folder."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Environment :: Console",
+]
+
+[project.scripts]
+claude-switch = "claude_switch.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "claude_switch.__version__" }
